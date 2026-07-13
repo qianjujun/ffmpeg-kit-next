@@ -1,0 +1,63 @@
+{
+  "name": "android-template",
+  "platform": "android",
+  "nix_profile": "android-r27d",
+  "api_level": 24,
+  "gpl": false,
+  "architectures": {
+    "arm64_v8a": true,
+    "arm_v7a": false,
+    "arm_v7a_neon": false,
+    "x86": false,
+    "x86_64": false
+  },
+  "libraries": {
+    "vvenc": false,
+    "x264": false,
+    "x265": false,
+    "openh264": false,
+    "kvazaar": false,
+    "dav1d": false,
+    "libaom": false,
+    "libsvtav1": false,
+    "libvpx": false,
+    "lame": false,
+    "opus": false,
+    "opencore_amr": false,
+    "vo_amrwbenc": false,
+    "openssl": true,
+    "gnutls": false,
+    "libass": false,
+    "fontconfig": false,
+    "freetype": false,
+    "fribidi": false,
+    "harfbuzz": false,
+    "libvidstab": false,
+    "rubberband": false,
+    "srt": false,
+    "tesseract": false,
+    "libwebp": false,
+    "libjxl": false,
+    "libtheora": false,
+    "libilbc": false,
+    "liblc3": false,
+    "speex": false,
+    "chromaprint": false,
+    "soxr": false,
+    "zimg": false,
+    "xvidcore": false,
+    "twolame": false,
+    "sdl": false,
+    "shine": false,
+    "android_media_codec": true,
+    "android_zlib": true
+  },
+  "options": {
+    "rebuild_ffmpeg": true
+  },
+  "release": {
+    "github_tag": "android-arm64-template-8.1.0",
+    "upload": true,
+    "notes": "Copy this file and edit libraries before building."
+  }
+}
