@@ -1,0 +1,106 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://github.com/qianjujun/ffmpeg-kit-next/build-configs/schema.json",
+  "title": "FFmpegKitNext Android Build Config",
+  "type": "object",
+  "required": ["name", "platform", "nix_profile", "architectures", "gpl", "libraries"],
+  "additionalProperties": false,
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Human-readable build profile name"
+    },
+    "platform": {
+      "type": "string",
+      "enum": ["android"]
+    },
+    "nix_profile": {
+      "type": "string",
+      "default": "android-r27d"
+    },
+    "api_level": {
+      "type": "integer",
+      "minimum": 24,
+      "default": 24
+    },
+    "gpl": {
+      "type": "boolean",
+      "description": "Required for x264, x265, xvidcore, libvidstab, rubberband"
+    },
+    "architectures": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "arm64_v8a": { "type": "boolean" },
+        "arm_v7a": { "type": "boolean" },
+        "arm_v7a_neon": { "type": "boolean" },
+        "x86": { "type": "boolean" },
+        "x86_64": { "type": "boolean" }
+      }
+    },
+    "libraries": {
+      "type": "object",
+      "description": "External libraries. Omitted or false disables; true enables.",
+      "additionalProperties": false,
+      "properties": {
+        "vvenc": { "type": "boolean" },
+        "x264": { "type": "boolean" },
+        "x265": { "type": "boolean" },
+        "openh264": { "type": "boolean" },
+        "kvazaar": { "type": "boolean" },
+        "dav1d": { "type": "boolean" },
+        "libaom": { "type": "boolean" },
+        "libsvtav1": { "type": "boolean" },
+        "libvpx": { "type": "boolean" },
+        "lame": { "type": "boolean" },
+        "opus": { "type": "boolean" },
+        "opencore_amr": { "type": "boolean", "description": "Maps to --enable-opencore-amr" },
+        "vo_amrwbenc": { "type": "boolean" },
+        "openssl": { "type": "boolean" },
+        "gnutls": { "type": "boolean" },
+        "libass": { "type": "boolean" },
+        "fontconfig": { "type": "boolean" },
+        "freetype": { "type": "boolean" },
+        "fribidi": { "type": "boolean" },
+        "harfbuzz": { "type": "boolean" },
+        "libvidstab": { "type": "boolean" },
+        "rubberband": { "type": "boolean" },
+        "srt": { "type": "boolean" },
+        "tesseract": { "type": "boolean" },
+        "libwebp": { "type": "boolean" },
+        "libjxl": { "type": "boolean" },
+        "libtheora": { "type": "boolean" },
+        "libilbc": { "type": "boolean" },
+        "liblc3": { "type": "boolean" },
+        "speex": { "type": "boolean" },
+        "chromaprint": { "type": "boolean" },
+        "soxr": { "type": "boolean" },
+        "zimg": { "type": "boolean" },
+        "xvidcore": { "type": "boolean" },
+        "twolame": { "type": "boolean" },
+        "sdl": { "type": "boolean" },
+        "shine": { "type": "boolean" },
+        "android_media_codec": { "type": "boolean", "description": "Maps to --enable-android-media-codec" },
+        "android_zlib": { "type": "boolean", "description": "Maps to --enable-android-zlib" }
+      }
+    },
+    "options": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "rebuild_ffmpeg": { "type": "boolean", "default": true },
+        "no_archive": { "type": "boolean", "default": false },
+        "jobs": { "type": "integer", "minimum": 1 }
+      }
+    },
+    "release": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "github_tag": { "type": "string" },
+        "upload": { "type": "boolean", "default": true },
+        "notes": { "type": "string" }
+      }
+    }
+  }
+}

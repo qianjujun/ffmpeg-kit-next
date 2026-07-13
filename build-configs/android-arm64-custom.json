@@ -1,0 +1,63 @@
+{
+  "name": "android-arm64-custom",
+  "platform": "android",
+  "nix_profile": "android-r27d",
+  "api_level": 24,
+  "gpl": true,
+  "architectures": {
+    "arm64_v8a": true,
+    "arm_v7a": false,
+    "arm_v7a_neon": false,
+    "x86": false,
+    "x86_64": false
+  },
+  "libraries": {
+    "vvenc": true,
+    "x264": true,
+    "x265": true,
+    "openh264": false,
+    "kvazaar": false,
+    "dav1d": false,
+    "libaom": false,
+    "libsvtav1": false,
+    "libvpx": false,
+    "lame": true,
+    "opus": true,
+    "opencore_amr": true,
+    "vo_amrwbenc": true,
+    "openssl": true,
+    "gnutls": false,
+    "libass": true,
+    "fontconfig": true,
+    "freetype": true,
+    "fribidi": true,
+    "harfbuzz": true,
+    "libvidstab": true,
+    "rubberband": false,
+    "srt": false,
+    "tesseract": false,
+    "libwebp": true,
+    "libjxl": false,
+    "libtheora": false,
+    "libilbc": false,
+    "liblc3": false,
+    "speex": false,
+    "chromaprint": false,
+    "soxr": false,
+    "zimg": false,
+    "xvidcore": true,
+    "twolame": false,
+    "sdl": false,
+    "shine": false,
+    "android_media_codec": true,
+    "android_zlib": true
+  },
+  "options": {
+    "rebuild_ffmpeg": true
+  },
+  "release": {
+    "github_tag": "android-arm64-custom-8.1.0",
+    "upload": true,
+    "notes": "Custom Android arm64-v8a build from build-configs/android-arm64-custom.json"
+  }
+}
